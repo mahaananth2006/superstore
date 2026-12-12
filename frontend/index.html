@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Superstore Sales &amp; Profit Analytics Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <img src="assets/logo.svg" alt="Superstore Analytics Logo" class="brand-logo" />
+      <div>
+        <h1 class="brand-title">Superstore Sales &amp; Profit Analytics</h1>
+        <p class="brand-subtitle">Interactive Commercial Performance, Discount &amp; Margin Diagnostics</p>
+      </div>
+    </div>
+    <div class="header-meta">
+      <span id="api-status-pill" class="status-pill">
+        <span class="status-dot"></span>
+        <span id="api-status-text">Connecting to API...</span>
+      </span>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <div id="error-banner" class="alert-banner" role="alert"></div>
+
+    <!-- Interactive Filters -->
+    <section class="filters-panel" aria-label="Dashboard Filters">
+      <div class="filters-header">
+        <h2 class="filters-title">Interactive Filters</h2>
+        <div class="filters-actions">
+          <span id="filtered-count-badge" class="record-badge">Loading records...</span>
+          <button id="reset-filters-btn" type="button" class="btn">Reset Filters</button>
+        </div>
+      </div>
+
+      <div class="filters-grid">
+        <div class="filter-group">
+          <label for="filter-region" class="filter-label">Region</label>
+          <select id="filter-region" class="filter-select"><option value="all">All</option></select>
+        </div>
+        <div class="filter-group">
+          <label for="filter-state" class="filter-label">State</label>
+          <select id="filter-state" class="filter-select"><option value="all">All</option></select>
+        </div>
+        <div class="filter-group">
+          <label for="filter-category" class="filter-label">Category</label>
+          <select id="filter-category" class="filter-select"><option value="all">All</option></select>
+        </div>
+        <div class="filter-group">
+          <label for="filter-sub-category" class="filter-label">Sub-Category</label>
+          <select id="filter-sub-category" class="filter-select"><option value="all">All</option></select>
+        </div>
+        <div class="filter-group">
+          <label for="filter-segment" class="filter-label">Segment</label>
+          <select id="filter-segment" class="filter-select"><option value="all">All</option></select>
+        </div>
+        <div class="filter-group">
+          <label for="filter-ship-mode" class="filter-label">Ship Mode</label>
+          <select id="filter-ship-mode" class="filter-select"><option value="all">All</option></select>
+        </div>
+        <div class="filter-group">
+          <label for="filter-discount-tier" class="filter-label">Discount Tier</label>
+          <select id="filter-discount-tier" class="filter-select"><option value="all">All</option></select>
+        </div>
+        <div class="filter-group">
+          <label for="filter-profit-status" class="filter-label">Profit Status</label>
+          <select id="filter-profit-status" class="filter-select"><option value="all">All</option></select>
+        </div>
+      </div>
+    </section>
+
+    <!-- KPI Cards -->
+    <section class="kpi-grid" aria-label="Key Performance Indicators">
+      <article class="kpi-card">
+        <p class="kpi-label">Total Sales</p>
+        <p id="kpi-total-sales" class="kpi-value">--</p>
+        <p id="kpi-avg-sales" class="kpi-subtext">--</p>
+      </article>
+      <article class="kpi-card kpi-profit">
+        <p class="kpi-label">Total Profit</p>
+        <p id="kpi-total-profit" class="kpi-value">--</p>
+        <p id="kpi-avg-profit" class="kpi-subtext">--</p>
+      </article>
+      <article class="kpi-card kpi-profit">
+        <p class="kpi-label">Profit Margin</p>
+        <p id="kpi-profit-margin" class="kpi-value">--</p>
+        <p id="kpi-profitable-count" class="kpi-subtext">--</p>
+      </article>
+      <article class="kpi-card">
+        <p class="kpi-label">Transactions</p>
+        <p id="kpi-transactions" class="kpi-value">--</p>
+        <p id="kpi-quantity" class="kpi-subtext">--</p>
+      </article>
+      <article class="kpi-card kpi-discount">
+        <p class="kpi-label">Average Discount</p>
+        <p id="kpi-avg-discount" class="kpi-value">--</p>
+        <p id="kpi-break-even" class="kpi-subtext">--</p>
+      </article>
+      <article class="kpi-card kpi-loss">
+        <p class="kpi-label">Loss-Making Rate</p>
+        <p id="kpi-loss-rate" class="kpi-value negative">--</p>
+        <p id="kpi-loss-total" class="kpi-subtext">--</p>
+      </article>
+    </section>
+
+    <!-- Charts Grid -->
+    <section class="charts-grid" aria-label="Analytical Visualizations">
+      <article class="chart-card">
+        <div class="chart-header">
+          <h3 class="chart-title">Sales &amp; Profit by Category</h3>
+          <p class="chart-subtitle">Revenue vs. net profitability</p>
+        </div>
+        <div class="chart-canvas-wrap">
+          <canvas id="chart-category"></canvas>
+        </div>
+      </article>
+
+      <article class="chart-card">
+        <div class="chart-header">
+          <h3 class="chart-title">Profit &amp; Loss Rate by Discount Tier</h3>
+          <p class="chart-subtitle">Net profit ($) vs. % of orders losing money</p>
+        </div>
+        <div class="chart-canvas-wrap">
+          <canvas id="chart-discount-tier"></canvas>
+        </div>
+      </article>
+
+      <article class="chart-card">
+        <div class="chart-header">
+          <h3 class="chart-title">Profit by Sub-Category</h3>
+          <p class="chart-subtitle">Green = profitable, Red = net loss</p>
+        </div>
+        <div class="chart-canvas-wrap tall">
+          <canvas id="chart-subcategory"></canvas>
+        </div>
+      </article>
+
+      <article class="chart-card">
+        <div class="chart-header">
+          <h3 class="chart-title">Top &amp; Bottom States by Profit</h3>
+          <p class="chart-subtitle">Highest-earning vs. largest loss states</p>
+        </div>
+        <div class="chart-canvas-wrap tall">
+          <canvas id="chart-states"></canvas>
+        </div>
+      </article>
+
+      <article class="chart-card">
+        <div class="chart-header">
+          <h3 class="chart-title">Regional Sales &amp; Profit</h3>
+          <p class="chart-subtitle">West, East, Central, and South comparison</p>
+        </div>
+        <div class="chart-canvas-wrap">
+          <canvas id="chart-region"></canvas>
+        </div>
+      </article>
+
+      <article class="chart-card">
+        <div class="chart-header">
+          <h3 class="chart-title">Sales &amp; Profit by Ship Mode</h3>
+          <p class="chart-subtitle">Commercial volume across shipping tiers</p>
+        </div>
+        <div class="chart-canvas-wrap">
+          <canvas id="chart-ship-mode"></canvas>
+        </div>
+      </article>
+
+      <article class="chart-card wide">
+        <div class="chart-header">
+          <h3 class="chart-title">Profit Distribution by Customer Segment</h3>
+          <p class="chart-subtitle">Consumer, Corporate, and Home Office margin split</p>
+        </div>
+        <div class="chart-canvas-wrap">
+          <canvas id="chart-segment"></canvas>
+        </div>
+      </article>
+    </section>
+
+    <!-- Multi-Dimensional Loss Hotspots Table -->
+    <section class="table-card" aria-label="Loss Hotspots">
+      <div class="chart-header">
+        <h3 class="chart-title">Top Multi-Dimensional Loss Hotspots (Region × Sub-Category × Discount Tier)</h3>
+        <p class="chart-subtitle">Combinations generating the largest cumulative losses</p>
+      </div>
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Region</th>
+              <th>Category</th>
+              <th>Sub-Category</th>
+              <th>Discount Tier</th>
+              <th class="num">Orders</th>
+              <th class="num">Total Sales</th>
+              <th class="num">Net Profit (Margin)</th>
+            </tr>
+          </thead>
+          <tbody id="hotspots-table-body">
+            <tr><td colspan="7">Loading hotspots...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>
+

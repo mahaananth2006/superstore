@@ -1,0 +1,163 @@
+{
+  "status": "success",
+  "raw_path": "C:\\Users\\MAHAANANTH\\Desktop\\data analysis\\samplesuperstore\\SampleSuperstore.csv",
+  "cleaned_path": "C:\\Users\\MAHAANANTH\\Desktop\\data analysis\\backend\\data\\cleaned_superstore.csv",
+  "quality_check": {
+    "missing_values": {
+      "null_counts": {
+        "Ship Mode": 0,
+        "Segment": 0,
+        "Country": 0,
+        "City": 0,
+        "State": 0,
+        "Postal Code": 0,
+        "Region": 0,
+        "Category": 0,
+        "Sub-Category": 0,
+        "Sales": 0,
+        "Quantity": 0,
+        "Discount": 0,
+        "Profit": 0
+      },
+      "total_nulls": 0,
+      "blank_string_counts": {
+        "Ship Mode": 0,
+        "Segment": 0,
+        "Country": 0,
+        "City": 0,
+        "State": 0,
+        "Region": 0,
+        "Category": 0,
+        "Sub-Category": 0
+      },
+      "total_blank_strings": 0
+    },
+    "duplicates": {
+      "exact_duplicate_count": 17,
+      "total_rows_checked": 9994
+    },
+    "invalid_records": {
+      "sales_non_positive": 0,
+      "quantity_non_positive": 0,
+      "discount_out_of_range": 0,
+      "postal_code_raw_lengths": {
+        "5": 9545,
+        "4": 449
+      },
+      "postal_code_short_length_count": 449
+    },
+    "raw_dtypes": {
+      "Ship Mode": "str",
+      "Segment": "str",
+      "Country": "str",
+      "City": "str",
+      "State": "str",
+      "Postal Code": "int64",
+      "Region": "str",
+      "Category": "str",
+      "Sub-Category": "str",
+      "Sales": "float64",
+      "Quantity": "int64",
+      "Discount": "float64",
+      "Profit": "float64"
+    }
+  },
+  "cleaning": {
+    "missing_actions": {
+      "rows_dropped_missing_target": 0,
+      "cells_imputed": 0
+    },
+    "duplicate_stats": {
+      "rows_before": 9994,
+      "duplicates_removed": 17,
+      "rows_after": 9977
+    },
+    "invalid_rows_removed": 0,
+    "rows_after_cleaning": 9977
+  },
+  "standardization": {
+    "standardized_columns": [
+      "ship_mode",
+      "segment",
+      "country",
+      "city",
+      "state",
+      "postal_code",
+      "region",
+      "category",
+      "sub_category",
+      "sales",
+      "quantity",
+      "discount",
+      "profit"
+    ],
+    "text_columns_trimmed": [
+      "ship_mode",
+      "segment",
+      "country",
+      "city",
+      "state",
+      "postal_code",
+      "region",
+      "category",
+      "sub_category"
+    ]
+  },
+  "transformation": {
+    "outliers": {
+      "sales": {
+        "q1": 17.3,
+        "q3": 209.97,
+        "iqr": 192.67,
+        "lower_bound": -271.705,
+        "upper_bound": 498.975,
+        "outlier_count": 1167,
+        "outlier_pct": 11.7
+      },
+      "profit": {
+        "q1": 1.7262,
+        "q3": 29.372,
+        "iqr": 27.6458,
+        "lower_bound": -39.7425,
+        "upper_bound": 70.8407,
+        "outlier_count": 1881,
+        "outlier_pct": 18.85
+      }
+    },
+    "derived_columns": [
+      "profit_margin_pct",
+      "unit_sales_price",
+      "is_loss",
+      "profit_status",
+      "discount_tier",
+      "sales_tier",
+      "is_sales_outlier_iqr",
+      "is_profit_outlier_iqr"
+    ]
+  },
+  "validation": {
+    "total_nulls_after": 0,
+    "duplicates_after": 0,
+    "postal_code_lengths_after": {
+      "5": 9977
+    },
+    "loss_flag_consistent": true,
+    "margin_finite": true
+  },
+  "reconciliation": {
+    "raw_rows": 9994,
+    "raw_columns": 13,
+    "cleaned_rows": 9977,
+    "cleaned_columns": 21,
+    "raw_total_sales": 2297200.8603,
+    "cleaned_total_sales": 2296195.5903,
+    "sales_diff_from_raw": 1005.27,
+    "raw_total_profit": 286397.0217,
+    "cleaned_total_profit": 286241.4226,
+    "profit_diff_from_raw": 155.5991,
+    "raw_total_quantity": 37873,
+    "cleaned_total_quantity": 37820,
+    "quantity_diff_from_raw": 53,
+    "cleaned_profit_margin_pct": 12.47
+  }
+}
